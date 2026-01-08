@@ -1,0 +1,8 @@
+[Unit]
+Description=Admissions poller
+
+[Service]
+Type=oneshot
+EnvironmentFile=/opt/slackbot/.env
+WorkingDirectory=${APP_DIR}
+ExecStart=${PYTHON_ENV} ${APP_DIR}/admissions_poller.py

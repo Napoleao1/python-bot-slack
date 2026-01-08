@@ -1,0 +1,14 @@
+[Unit]
+Description=Slack Admissions FastAPI
+After=network.target
+
+[Service]
+EnvironmentFile=/opt/slackbot/.env
+WorkingDirectory=${APP_DIR}
+ExecStart=${GUNICORN_BIN} -k uvicorn.workers.UvicornWorker -b 0.0.0.0:8000 main:app
+Restart=always
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target
